@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWings Airlines - Book Your Flight</title>
+    <link rel="stylesheet" href="/index.css">
+    <script src="index.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" id="tab-home">Home</button>
+            <button class="nav-tab" id="tab-booking" disabled>Booking</button>
+            <button class="nav-tab" id="tab-flight" disabled>Flight</button>
+            <button class="nav-tab" id="tab-passenger" disabled>Passenger</button>
+            <button class="nav-tab" id="tab-summary" disabled>Summary</button>
+        </div>
+
+        <!-- Home Section -->
+        <div class="section active" id="section-home">
+            <div class="hero">
+                <h1>✈️ SkyWings Airlines</h1>
+                <p>Fly with Comfort, Arrive with Style</p>
+                <p style="color: #999; font-size: 16px;">Your journey begins here. Experience world-class service on every flight.</p>
+                <button class="btn-primary" onclick="showBookingForm()">Book A Flight</button>
+            </div>
+        </div>
+
+        <!-- Booking Section -->
+        <div class="section" id="section-booking">
+            <h2 style="color: #667eea; margin-bottom: 30px; font-size: 32px;">Booking Details</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>From</label>
+                    <select id="from">
+                        <option value="">Select Origin</option>
+                        <option value="Manila">Manila (MNL)</option>
+                        <option value="Cebu">Cebu (CEB)</option>
+                        <option value="Davao">Davao (DVO)</option>
+                        <option value="Iloilo">Iloilo (ILO)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>To</label>
+                    <select id="to">
+                        <option value="">Select Destination</option>
+                        <option value="Manila">Manila (MNL)</option>
+                        <option value="Cebu">Cebu (CEB)</option>
+                        <option value="Davao">Davao (DVO)</option>
+                        <option value="Iloilo">Iloilo (ILO)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Trip Type</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="tripType" value="roundtrip" checked>
+                        Round Trip
+                    </label>
+                    <label>
+                        <input type="radio" name="tripType" value="oneway">
+                        One Way
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Depart Date</label>
+                    <input type="date" id="departDate" min="">
+                </div>
+                
+                <div class="form-group" id="returnDateGroup">
+                    <label>Return Date</label>
+                    <input type="date" id="returnDate" min="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Passengers</label>
+                <input type="number" id="passengers" min="1" max="9" value="1">
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="showSection('home')">Back</button>
+                <button class="btn-primary btn-large" onclick="searchFlights()">Search Flights</button>
+            </div>
+        </div>
+
+        <!-- Flight Section -->
+        <div class="section" id="section-flight">
+            <div id="departFlightsContainer" class="flights-container"></div>
+            <div id="returnFlightsContainer" class="flights-container hidden"></div>
+
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="showSection('booking')">Back</button>
+                <button class="btn-primary btn-large" onclick="proceedToPassenger()">Continue to Passenger Details</button>
+            </div>
+        </div>
+
+        <!-- Passenger Section -->
+        <div class="section" id="section-passenger">
+            <h2 style="color: #667eea; margin-bottom: 30px; font-size: 32px;">Passenger Information</h2>
+            <div id="passengerFormsContainer"></div>
+
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="showSection('flight')">Back</button>
+                <button class="btn-primary btn-large" onclick="submitPassengerInfo()">Continue to Summary</button>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="section" id="section-summary">
+            <h2 style="color: #667eea; margin-bottom: 30px; font-size: 32px;">Booking Summary</h2>
+            
+            <div class="summary-section">
+                <h3>Flight Information</h3>
+                <div id="flightSummary"></div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Passenger Details</h3>
+                <div id="passengerSummary"></div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Payment Summary</h3>
+                <div id="paymentSummary"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="showSection('passenger')">Back</button>
+                <button class="btn-primary btn-large" onclick="bookNow()">Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="checkmark">✓</div>
+            <h2>Booking Successful!</h2>
+            <p>Your flight has been booked successfully. A confirmation email has been sent to your email address.</p>
+            <button class="btn-primary" onclick="resetBooking()">Book Another Flight</button>
+        </div>
+    </div>
+
